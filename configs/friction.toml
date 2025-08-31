@@ -1,0 +1,36 @@
+[env.base]
+# --- Base CartPole params ---
+mu_c = 0.2                         # cart-track Coulomb friction
+mu_p = 0.1                         # hinge viscous friction
+max_N = 10.0                       # max |force| (maps to force_mag)
+theta_th_deg = 20.0                # termination angle (DEGREES) -> code converts to radians
+x_th = 2.4                         # termination |x| threshold
+termination_penalty = -25.0        # added once on termination
+
+[env.tokens]
+# --- Token shaping params (only used in *Tokens* env) ---
+token_dist_coef = 0.6
+token_collected_coef = 100.0
+distance_exponent = 0.5            # exponentiation of distance to coin penalty 
+
+[train]
+# --- PPO / training hyperparameters ---
+steps_per_epoch = 8192            # 4 * 2048
+epochs = 1000
+gamma = 0.99
+lam = 0.95
+pi_lr = 1e-3
+vf_lr = 1e-3                      # if you prefer the name "pi_v" you can put it too; loader handles both
+update_epochs = 10                # number of update sub-epochs per batch
+minibatch_size = 256
+clip_coef = 0.2                   # accepts "clip_coeff" too; loader handles both
+target_kl = 0.01
+vf_coef = 0.5
+max_ep_len = 2048
+pi_n_layers = 2
+v_n_layers = 2
+pi_hidden = 64
+v_hidden = 64
+pi_std = 0.3
+pi_epsilon = 0.2                  # ε for greedy exploration
+greedy_decay = 0.99

@@ -1,0 +1,8 @@
+[env.base]
+# --- Base CartPole params ---
+mu_c = 0.0                         # cart-track Coulomb friction
+mu_p = 0.0                         # hinge viscous friction
+max_N = 10.0                       # max |force| (maps to force_mag)
+theta_th_deg = 20.0                # termination angle (DEGREES) -> code converts to radians
+x_th = 2.4                         # termination |x| threshold
+termination_penalty = -25.0        # added once on termination
